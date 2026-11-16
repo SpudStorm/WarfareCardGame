@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include "map.h"
 #include "player.h"
 using namespace std;

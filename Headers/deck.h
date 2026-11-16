@@ -25,9 +25,11 @@ public:
 	int getNumCards() const;
 	//returns number of cards in array
 	card drawCard(int num);
-	//returns card in num position in array and then erases it
+	//returns card in num position in array (0 to numCards-1) 
+	//and then erases it
+	//returns invalid card(0,0) if deck is empty
 	card drawTopCard();
-	//uses drawCard for the last card in the array
+	//uses drawCard for the first card in the array
 	bool addCard(card c);
 	//returns true if card is successfully added to deck
 	void printDeck(ostream& outs = cout) const;
