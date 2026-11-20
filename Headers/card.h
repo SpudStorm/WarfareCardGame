@@ -1,3 +1,11 @@
+//============================================================================
+// Name        : card.h
+// Author      : Jason Mai
+// Version     : 1.1.0
+// Copyright   :
+// Description : Interface for card class
+//============================================================================
+
 #pragma once
 #include <iostream>
 using namespace std;
@@ -29,11 +37,11 @@ public:
 	//prints rank name to output stream for debugging
 	void printSuitName(ostream& outs) const;
 	//prints suit name to output stream for debugging
+	bool isValid() const; //check rank and suit valid
 private:
 	int rank;
 	int suit;
 	bool isFaceCard() const;
 	//returns true if card is a face card i.e. jack, queen, king
 	//else print error message and return false
-	bool isValid() const; //check rank and suit valid
 };

@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : deck.cpp
 // Author      : Jason Mai
-// Version     : 1.0.0
+// Version     : 2.0.0
 // Copyright   :
 // Description : Implementation for deck class
 //============================================================================
@@ -9,82 +9,43 @@
 #include <iostream>
 #include <vector>
 #include <random>
+#include <algorithm>
 #include "Headers/card.h"
 #include "Headers/deck.h"
 using namespace std;
 
-deck::deck() {
-	numCards = 0;
-	head = new Node;
-	Node* tempptr = head;
+deck::deck(deckTypes t) : type(t){
 	for(int i = 0; i < 4; i++) {
 		for(int j = 1; j < 14; j++) {
-			tempptr->Card = card(j,i);
-			numCards++;
-
-			if(numCards < 52){
-				tempptr->next = new Node;
-				tempptr = tempptr->next;
-			}
-			else tempptr->next = nullptr;
+			cards.push_back(card(j,i));
 		}
 	}
 }
 
+deck::deck() : deck(Army) {}
+
 deck::deck(const deck& copier){
-	numCards = 0;
-	head = nullptr;
 	if(copier.isEmpty()) return;
 
 	//clear old deck
-	for(Node* i = head; i != nullptr; i = i->next)
-	{
-		Node* tempptr = i;
-		i = i->next;
-		delete tempptr;
-	}
+	cards.clear();
 
-	head = new Node;
-	head->Card = copier.head->Card;
-	numCards++;
-
-	Node* newNode = head;
-	for(Node* oldNode = copier.head->next; oldNode != nullptr; oldNode = oldNode->next)
+	for(int i = 0; i < copier.getNumCards(); i++)
 	{
-		newNode->next = new Node;
-		newNode = newNode->next;
-		newNode->Card = oldNode->Card;
-		numCards++;
+		cards.push_back(copier.cards[i]);
 	}
-	newNode->next = nullptr;
-	newNode = newNode->next;
+	type = copier.type;
 }
 
-deck::~deck() {
-    while (head != nullptr) {
-        Node* tempptr = head;
-        head = head->next;
-        delete tempptr;
-    }
-}
+deck::~deck() = default;
 
 void deck::shuffle(){
-	vector<card> toShuffle;
-	for(Node* tempptr = head; tempptr != nullptr; tempptr = tempptr->next){
-		toShuffle.push_back(tempptr->Card);
-	}
-
 	//get seed, create rng, and define range
 	random_device rd;
 	mt19937 gen(rd());
-	uniform_int_distribution<> dist(0,numCards - 1);
+	uniform_int_distribution<> dist(0,getNumCards() - 1);
 
-	std::shuffle(toShuffle.begin(),toShuffle.end(),gen);
-
-	int i = 0;
-	for(Node* tempptr = head; tempptr != nullptr; tempptr = tempptr->next){
-		tempptr->Card = toShuffle[i++];
-	}
+	std::shuffle(cards.begin(),cards.end(),gen);
 }
 
 deck& deck::operator=(const deck& copier){
@@ -93,14 +54,17 @@ deck& deck::operator=(const deck& copier){
 	}
 
 	deck* temp = new deck(copier);
-	head = temp->head;
-	temp->head = nullptr;
+	cards = temp->cards;
+	temp = nullptr;
 	return *this;
 }
 
-Node* deck::getCards() const {return head;}
+vector<card>* deck::getCards() const {
+	vector<card>* tempptr;
+	return tempptr;
+}
 
-int deck::getNumCards() const {return numCards;}
+int deck::getNumCards() const {return cards.size();}
 
 card deck::drawCard(int num){
 	if(isEmpty()){
@@ -108,46 +72,64 @@ card deck::drawCard(int num){
 		return card(0,0);
 	}
 
-	Node* parent = nullptr;
-	Node* tempptr = head;
-	for(int i = 0; i < num; i++){
-		parent = tempptr;
-		tempptr = tempptr->next;
-	}
-
-	card drawn = tempptr->Card;
-	if(parent != nullptr)
-		parent->next = tempptr->next;
+	card drawn = cards[num];
+	cards.erase(cards.begin() + num);
 	return drawn;
 }
 
 card deck::drawTopCard() {
-	card topCard = drawCard(0);
-	return topCard;
+	return drawCard(0);
 }
 
-bool deck::addCard(card c) {
-	if(numCards >= 52){
-		cout << "Error. Cannot add card to deck. Too many cards!" << endl;
-		return false;
+void deck::addCard(card c, bool addToFront) {
+	if(!c.isValid()){
+		cout << "Error. Invalid Card!" << endl;
+		return;
 	}
+	
+	if(!addToFront){
+		cards.push_back(c);
+		return;
+	}
+	else{
+		vector<card> temp = {c};
+		for(int i = 0; i < getNumCards(); i++)
+			{
+				temp.push_back(cards[i]);
+			}
+		cards = temp;
+	}
+}
 
-	Node* tempptr = new Node;
-	tempptr->Card = c;
-	numCards++;
-	tempptr->next = head;
-	head = tempptr;
-	return true;
+void deck::addCard(int rank, int suit, bool addToFront) {
+	card c(rank,suit);
+	addCard(c, addToFront);
+}
+
+void deck::merge(deck& d){
+	cards.insert(cards.end(),d.cards.begin(),d.cards.end());
+	delete &d;
 }
 
 void deck::printDeck(ostream& outs) const {
+	outs << "\nCards, from bottom to top: ";
 	int j = 1;
-	for(Node* i = head; i != nullptr; i = i->next){
-		outs << "\nCard #" << j << ": " << i->Card << endl;
+	for(int i = 0; i < getNumCards(); i++){
+		outs << cards[i] << endl;
 		j++;
 	}
 }
 
 bool deck::isEmpty() const {
-	return (numCards <= 0 || head == nullptr);
+	return (cards.size() <= 0);
+}
+
+deckTypes deck::getType() const {
+	return type;
+}
+
+void deck::switchTypes(){
+	if(type == Army)
+		type = Hand;
+	else type = Army;
 }
