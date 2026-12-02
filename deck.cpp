@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : deck.cpp
 // Author      : Jason Mai
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Copyright   :
 // Description : Implementation for deck class
 //============================================================================
@@ -15,6 +15,8 @@
 using namespace std;
 
 deck::deck(deckTypes t) : type(t){
+	if(t == Hand) return;
+	
 	for(int i = 0; i < 4; i++) {
 		for(int j = 1; j < 14; j++) {
 			cards.push_back(card(j,i));
