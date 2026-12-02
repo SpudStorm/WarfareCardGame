@@ -96,12 +96,7 @@ bool operator <(const card& card1, const card& card2) {
 		if(rank2 == 1) rank2 = 14;
 	#endif
 	//regular comparison logic
-	if(rank1 < rank2)
-		return true;
-	else if(rank1 > rank2)
-		return false;
-	else 
-		return (card1.suit < card2.suit);
+	return rank1 < rank2;
 }
 
 bool operator >(const card& card1, const card& card2) {
@@ -113,16 +108,11 @@ bool operator >(const card& card1, const card& card2) {
 		if(rank2 == 1) rank2 = 14;
 	#endif
 	//regular comparison logic
-	if(rank1 > rank2)
-		return true;
-	else if(rank1 < rank2)
-		return false;
-	else 
-		return (card1.suit > card2.suit);
+	return rank1 > rank2;
 }
 
 bool operator ==(const card& card1, const card& card2) {
-	return ((card1.rank == card2.rank) && (card1.suit == card2.suit));
+	return card1.rank == card2.rank;
 }
 
 card& card::operator =(const card& copier) {
