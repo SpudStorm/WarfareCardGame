@@ -36,11 +36,11 @@ public:
     int winCards(int won);
     //add won number of cards to player's victory pile
 
-    bool build(int sector, card* toPlay);
+    bool build(map& gameMap, int sector, card* toPlay);
     //build all cards in toPlay onto square sector
     //sector should be index 0 - 8
     //return true if successful, false if not
-    bool battle(int sector, card toDeclare);
+    bool battle(map& gameMap, int sector, const card& toDeclare);
     //declare a card onto sector, call square battle function
     //sector should be index 0 - 8
     //return true if successful, false if not
