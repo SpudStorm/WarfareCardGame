@@ -173,3 +173,7 @@ bool card::isValid() const {
 	std::cout << "Error. Card invalid." << endl;
 	return false;
 }
+
+int card::getRank() const {
+	return rank;
+}

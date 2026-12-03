@@ -38,6 +38,7 @@ public:
 	void printSuitName(ostream& outs) const;
 	//prints suit name to output stream for debugging
 	bool isValid() const; //check rank and suit valid
+	int getRank() const; //return rank
 private:
 	int rank;
 	int suit;

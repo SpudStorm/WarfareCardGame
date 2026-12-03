@@ -1,3 +1,11 @@
+//============================================================================
+// Name        : player.h
+// Author      : Jason Mai
+// Version     : 1.1.0
+// Copyright   :
+// Description : Interface for deck class
+//============================================================================
+
 #pragma once
 #include "deck.h"
 using namespace std;
