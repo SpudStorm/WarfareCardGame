@@ -10,6 +10,8 @@
 #include "deck.h"
 using namespace std;
 
+class map;
+
 class player {
 public:
     player(int pid);

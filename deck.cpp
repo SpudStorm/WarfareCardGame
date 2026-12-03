@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : deck.cpp
 // Author      : Jason Mai
-// Version     : 2.1.0
+// Version     : 2.2.0
 // Copyright   :
 // Description : Implementation for deck class
 //============================================================================
@@ -62,8 +62,7 @@ deck& deck::operator=(const deck& copier){
 }
 
 vector<card>* deck::getCards() const {
-	vector<card>* tempptr;
-	return tempptr;
+    return const_cast<vector<card>*>(&cards);
 }
 
 int deck::getNumCards() const {return cards.size();}

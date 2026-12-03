@@ -31,10 +31,20 @@ public:
     //one for cards built and one for sectorID
     void showHand() const;
     //show hand; should clearly show cards' ranks, suits, and in order
+
+    void skipNextTurn();
+    // skips next player's turn
+
+    void reverseDirection();
+    //reverse direction of turn order
+
 private:
     int currentTurn;
     player* players;
     map field;
+    int direction;
+    int numPlayers;
+    bool skipTurn;
     void dealCards();
     //initialize the correct number of cards for the number of players
     //split evenly to each player, set leftover cards to random squares
