@@ -192,7 +192,7 @@ void dealer::passTurn() {
     currentTurn = (currentTurn + direction + numPlayers) % numPlayers;
     
     if (skipTurn){
-        cout << "Player" << (currentTurn + 1) << "'s turn is skipped \n";
+        cout << "Player " << (currentTurn + 1) << "'s turn is skipped \n";
         
         currentTurn = (currentTurn + direction + numPlayers) % numPlayers;
         skipTurn = false;
@@ -233,7 +233,7 @@ void dealer::showMap() const {
     map& nonConstField = const_cast<map&>(field);
 
     for (int row = 0; row < 3; row++) {
-        cout << "+-----------+-----------+-----------+\n";
+        cout << "+------------+------------+------------+\n";
         for (int col = 0; col < 3; col++) {
             int sectorID = row * 3 + col;
             int built = nonConstField.getSector(sectorID)->getCardsBuilt();
@@ -241,7 +241,7 @@ void dealer::showMap() const {
         }
         cout << "|\n";
     }
-    cout << "+-----------+-----------------------+\n";
+    cout << "+------------+------------+------------+\n";
 }
 
 void dealer::showHand() const {

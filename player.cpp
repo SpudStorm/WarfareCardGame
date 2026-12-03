@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : player.cpp
 // Author      : Jason Mai
-// Version     : 1.0.0
+// Version     : 2.0.0
 // Copyright   :
 // Description : Implementation for player class
 //============================================================================
@@ -21,6 +21,8 @@ player::player() : player(0) {}
 player::~player() {
     delete hand;
     delete army;
+    hand = nullptr;
+    army = nullptr;
 }
 
 deck* player::getHand() const {
@@ -67,6 +69,20 @@ bool swapArmies(player& swap1, player& swap2){
     swap1.army = swap2.army;
     swap2.army = temp;
     return true;
+}
+
+player& player::operator=(const player& copier){
+    if(this == &copier) return *this;
+
+    delete hand;
+    delete army;
+
+    id = copier.id;
+    hand = (copier.hand != nullptr) ? new deck(*copier.hand) : nullptr;
+    army = (copier.army != nullptr) ? new deck(*copier.army) : nullptr;
+    turnOrder = copier.turnOrder;
+    victoryPile = copier.victoryPile;
+    return *this;
 }
 
 int player::getTurnOrder() const {

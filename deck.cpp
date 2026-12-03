@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : deck.cpp
 // Author      : Jason Mai
-// Version     : 2.2.0
+// Version     : 3.2.0
 // Copyright   :
 // Description : Implementation for deck class
 //============================================================================
@@ -55,9 +55,8 @@ deck& deck::operator=(const deck& copier){
 		return *this;
 	}
 
-	deck* temp = new deck(copier);
-	cards = temp->cards;
-	temp = nullptr;
+	cards = copier.cards;
+	type = copier.type;
 	return *this;
 }
 
@@ -109,11 +108,9 @@ void deck::addCard(int rank, int suit, bool addToFront) {
 
 void deck::merge(deck& d){
 	cards.insert(cards.end(),d.cards.begin(),d.cards.end());
-	delete &d;
 }
 
 void deck::printDeck(ostream& outs) const {
-	outs << "\nCards, from bottom to top: ";
 	int j = 1;
 	for(int i = 0; i < getNumCards(); i++){
 		outs << cards[i] << endl;

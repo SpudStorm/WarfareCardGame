@@ -1,7 +1,7 @@
 //============================================================================
 // Name        : player.h
 // Author      : Jason Mai
-// Version     : 1.1.0
+// Version     : 2.1.0
 // Copyright   :
 // Description : Interface for deck class
 //============================================================================
@@ -36,6 +36,8 @@ public:
     friend bool swapArmies(player& swap1, player& swap2);
     //swaps players' armies
     //returns true if successful, false if not
+    player& operator =(const player& copier);
+    //copy to new object
 
     int getTurnOrder() const;
     //return turn order number

@@ -107,7 +107,7 @@ void square::battle(int declaringPlayer, card declare){
             continue;
         }
 
-        cout << "\nPlayer " << opponentID << "hands: \n";
+        cout << "\nPlayer " << opponentID << "'s Hand: \n";
 
         for (int c = 0; c < opponentHand->getNumCards(); c++){
             cout << "[" << c << "]" << (*opponentHand->getCards())[c] << "\n";
