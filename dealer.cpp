@@ -1,6 +1,8 @@
 #include "Headers/dealer.h"
 #include <iostream>
 #include <sstream>
+#include <algorithm>
+#include <string>
 #include <vector>
 #include <cstdlib>
 #include <ctime>
@@ -112,10 +114,10 @@ void dealer::initialBuilding() {
     for (int p = 0; p < numPlayers; p++) {
         cout << "\n--- Player " << (p + 1) << " Initial Building (10 cards) ---\n";
         cout << "Enter 'r' to randomize placement, or press ENTER to choose manually: ";
-        string choice;
-        getline(cin, choice);
+        char choice;
+        cin >> choice;
 
-        if (choice == "r" || choice == "R") {
+        if (choice == 'r' || choice == 'R') {
             for (int c = 0; c < 10; c++) {
                 if (!players[p].getArmy()->isEmpty()) {
                     card builtCard = players[p].getArmy()->drawTopCard();
